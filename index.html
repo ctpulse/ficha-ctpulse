@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de treino CT Pulse</title>
+<meta name="claude:search" content="Ficha de treino digital para celular, em preto, branco e verde neon. A aluna escolhe o treino do dia, marca cada exercício feito, usa um cronômetro de descanso e avisa o professor pelo WhatsApp. Também conhecida como app de treino ou ficha do aluno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direção: preto profundo, branco e verde neon. Mobile primeiro, cartões grandes, um toque por exercício. */
+:root{--bg:#070707;--card:#121412;--line:#232623;--ink:#f5f5f2;--mute:#8c918c;--neon:#39ff14;--neon-ink:#041200;--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+body{min-height:100%;padding:0 0 120px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 8px}
+.logo{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.06em}
+.logo b{color:var(--neon)}
+.demo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.hello{padding:18px 0 6px}
+.hello small{color:var(--mute);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hello h1{font-family:var(--display);font-weight:800;font-size:54px;line-height:.95;text-transform:uppercase;margin-top:6px;text-wrap:balance}
+.hello h1 span{color:var(--neon)}
+</style>
+<div class="wrap">
+  <header class="top"><div class="logo">CT<b>/</b>PULSE</div><span class="demo" id="demoTag">Exemplo</span></header>
+  <section class="hello"><small id="weekLabel">Semana</small><h1 id="hello">Oi, <span>Ana</span></h1></section>
+</div>
+
+<style>
+.prog{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,transparent);padding:12px 0 14px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.prog .row strong{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.prog .row span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--neon);border-radius:99px;transition:width .4s ease;box-shadow:0 0 14px rgba(57,255,20,.55)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
+.tab{flex:0 0 auto;scroll-snap-align:start;min-width:112px;text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tab small{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.tab b{display:block;font-family:var(--display);font-size:26px;font-weight:800;text-transform:uppercase;line-height:1.05}
+.tab[aria-selected="true"]{background:var(--neon);border-color:var(--neon);color:var(--neon-ink)}
+.tab[aria-selected="true"] small{color:rgba(4,18,0,.7)}
+.focus{padding:22px 0 6px;color:var(--mute);font-size:15px}
+.focus b{color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+  <div class="prog">
+    <div class="row"><strong id="progTitle">Seu progresso</strong><span id="progText">0 de 0</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar"><i id="progFill"></i></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="focus" id="focus"></p>
+</div>
+
+<style>
+.list{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.ex{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;transition:border-color .2s,background .2s}
+.ex .n{font-family:var(--display);font-size:20px;font-weight:700;color:var(--mute);width:28px}
+.ex h3{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+.check{width:52px;height:52px;border-radius:50%;border:2px solid #3a3f3a;display:grid;place-items:center;transition:all .2s}
+.check svg{width:26px;height:26px;stroke:var(--neon-ink);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:all .2s}
+.ex.done{border-color:rgba(57,255,20,.55);background:#0c140b}
+.ex.done .check{background:var(--neon);border-color:var(--neon);box-shadow:0 0 18px rgba(57,255,20,.5)}
+.ex.done .check svg{opacity:1;transform:scale(1)}
+.ex.done h3{color:#cfe8ca}
+.meta{grid-column:2 / 4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.big{font-family:var(--display);font-size:34px;font-weight:800;color:var(--neon);letter-spacing:.02em;line-height:1}
+.big em{font-style:normal;color:var(--mute);font-size:22px;margin:0 2px}
+.chip{font-size:12px;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+.timer{margin-left:auto;font-size:13px;font-weight:600;border:1px solid #3a3f3a;border-radius:99px;padding:8px 13px;min-width:96px;text-align:center}
+.timer.run{background:var(--ink);color:#000;border-color:var(--ink)}
+.obs{grid-column:2 / 4;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+</style>
+<div class="wrap"><div class="list" id="list"></div></div>
+
+<style>
+.cta{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.cta a{display:flex;justify-content:center;align-items:center;gap:10px;max-width:484px;margin:0 auto;padding:17px 20px;border-radius:99px;background:var(--neon);color:var(--neon-ink);font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 30px rgba(57,255,20,.28)}
+.cta a:active{transform:scale(.98)}
+.foot{max-width:520px;margin:30px auto 0;padding:0 18px;color:var(--mute);font-size:12px;line-height:1.5}
+</style>
+<p class="foot" id="foot">Suas marcações ficam salvas neste celular e começam do zero toda segunda-feira.</p>
+<div class="cta"><a id="wa" href="#" target="_blank" rel="noopener">Treinei! Avisar o João</a></div>
+
+<script>
+/* ===== Configuração =====
+   SHEET_CSV: link "Publicar na web > CSV" da planilha do João. Vazio = mostra o exemplo.
+   Colunas da planilha: codigo, aluno, treino, foco, exercicio, series, reps, descanso, obs
+   O aluno entra por  ...netlify.app/?a=CODIGO  */
+var SHEET_CSV = "";
+var CT_WHATSAPP = "5535998681074";
+
+var DEMO = {aluno:"Ana", linhas:[
+ ["A","Pernas e glúteos","Agachamento livre","4","12","60s","Desça até 90 graus e mantenha o peito aberto."],
+ ["A","Pernas e glúteos","Leg press 45","3","15","60s","Pés na largura do ombro, sem travar o joelho."],
+ ["A","Pernas e glúteos","Afundo com halteres","3","10 cada","45s","Passo longo, tronco firme."],
+ ["A","Pernas e glúteos","Elevação pélvica","4","12","60s","Pausa de 1 segundo no topo."],
+ ["A","Pernas e glúteos","Prancha","3","40s","30s","Abdômen contraído, quadril alinhado."],
+ ["B","Costas e bíceps","Puxada frontal","4","12","60s","Puxe até a altura do queixo."],
+ ["B","Costas e bíceps","Remada baixa","3","12","60s","Cotovelos junto ao corpo."],
+ ["B","Costas e bíceps","Rosca direta","3","12","45s","Sem balançar o tronco."],
+ ["C","Peito e ombros","Supino reto com halteres","4","10","75s","Desça devagar, suba firme."],
+ ["C","Peito e ombros","Desenvolvimento","3","12","60s","Core firme, sem arquear a lombar."],
+ ["C","Peito e ombros","Elevação lateral","3","15","45s","Cotovelos levemente dobrados."]
+]};
+
+function csv(t){var r=[],row=[],c="",q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!="\r")c+=ch}row.push(c);r.push(row);return r}
+function weekKey(){var d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+"-"+Math.ceil(((t-y)/864e5+1)/7)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function load(){
+  var code=new URLSearchParams(location.search).get("a")||"";
+  if(!SHEET_CSV) return Promise.resolve({aluno:DEMO.aluno,code:"demo",demo:true,linhas:DEMO.linhas});
+  return fetch(SHEET_CSV).then(function(r){return r.text()}).then(function(t){
+    var rows=csv(t).slice(1).filter(function(r){return r[0]&&r[0].trim().toLowerCase()==code.toLowerCase()});
+    if(!rows.length) return {aluno:"",code:code,demo:false,linhas:[]};
+    return {aluno:rows[0][1],code:code,demo:false,linhas:rows.map(function(r){return [r[2],r[3],r[4],r[5],r[6],r[7],r[8]]})};
+  }).catch(function(){return {aluno:DEMO.aluno,code:"demo",demo:true,linhas:DEMO.linhas}});
+}
+
+load().then(function(D){
+  var wk=weekKey(), treinos=[], by={};
+  D.linhas.forEach(function(l){var t=l[0].trim().toUpperCase();if(!by[t]){by[t]={foco:l[1],ex:[]};treinos.push(t)}by[t].ex.push(l)});
+  var cur=store("ctp:"+D.code+":tab")||treinos[0], timers={};
+  if(treinos.indexOf(cur)<0) cur=treinos[0];
+  var $=function(id){return document.getElementById(id)};
+  $("demoTag").style.display=D.demo?"":"none";
+  $("hello").innerHTML=D.aluno?'Oi, <span>'+D.aluno.split(" ")[0]+'</span>':'Ficha não encontrada';
+  $("weekLabel").textContent="Semana "+wk.split("-")[1];
+  if(D.demo) $("foot").textContent="Exemplo com aluna fictícia. Na ficha real, os treinos vêm da planilha do João. "+$("foot").textContent;
+  function key(t,i){return "ctp:"+D.code+":"+wk+":"+t+":"+i}
+  function isDone(t,i){return store(key(t,i))==="1"}
+  function secs(s){var m=String(s).match(/\d+/);return m?parseInt(m[0],10):60}
+  function paint(){
+    $("tabs").innerHTML=treinos.map(function(t){return '<button class="tab" role="tab" aria-selected="'+(t===cur)+'" data-t="'+t+'"><small>Treino</small><b>'+t+'</b></button>'}).join("");
+    if(!treinos.length){$("list").innerHTML='<p class="empty">Não achei sua ficha. Chame o João no WhatsApp.</p>';$("focus").textContent="";return}
+    var T=by[cur];
+    $("focus").innerHTML="Foco de hoje: <b>"+T.foco+"</b>";
+    $("list").innerHTML=T.ex.map(function(l,i){
+      var d=isDone(cur,i);
+      return '<article class="ex'+(d?" done":"")+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><h3>'+l[2]+'</h3>'+
+      '<button class="check" aria-label="Marcar exercício '+(i+1)+' como feito" aria-pressed="'+d+'" data-c="'+i+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'+
+      '<div class="meta"><span class="big">'+l[3]+'<em>×</em>'+l[4]+'</span><span class="chip">Descanso '+l[5]+'</span><button class="timer" data-s="'+i+'">Iniciar descanso</button></div>'+
+      (l[6]?'<p class="obs">'+l[6]+'</p>':'')+'</article>'}).join("");
+    stats();
+  }
+  function stats(){
+    var all=0,done=0;treinos.forEach(function(t){by[t].ex.forEach(function(_,i){all++;if(isDone(t,i))done++})});
+    var n=by[cur]?by[cur].ex.length:0,d=0;for(var i=0;i<n;i++)if(isDone(cur,i))d++;
+    var pct=all?Math.round(done/all*100):0;
+    $("progTitle").textContent="Treino "+cur+": "+d+" de "+n;
+    $("progText").textContent="Semana toda: "+pct+"%";
+    $("progFill").style.width=(n?Math.round(d/n*100):0)+"%";
+    $("progBar").setAttribute("aria-valuenow",n?Math.round(d/n*100):0);
+    var msg="Oi, João! Aqui é "+(D.aluno||"aluno(a)")+". Treinei hoje o Treino "+cur+" ("+d+" de "+n+" exercícios feitos).";
+    $("wa").href="https://wa.me/"+CT_WHATSAPP+"?text="+encodeURIComponent(msg);
+  }
+  $("tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;cur=b.dataset.t;store("ctp:"+D.code+":tab",cur);paint()});
+  $("list").addEventListener("click",function(e){
+    var c=e.target.closest(".check");
+    if(c){var i=+c.dataset.c;store(key(cur,i),isDone(cur,i)?null:"1");var a=c.closest(".ex");a.classList.toggle("done");c.setAttribute("aria-pressed",a.classList.contains("done"));stats();return}
+    var tm=e.target.closest(".timer");
+    if(tm){var i2=+tm.dataset.s;
+      if(timers[i2]){clearInterval(timers[i2]);delete timers[i2];tm.classList.remove("run");tm.textContent="Iniciar descanso";return}
+      var left=secs(by[cur].ex[i2][5]);tm.classList.add("run");tm.textContent=left+"s";
+      timers[i2]=setInterval(function(){left--;if(left<=0){clearInterval(timers[i2]);delete timers[i2];tm.classList.remove("run");tm.textContent="Pronto. Bora!";try{navigator.vibrate&&navigator.vibrate(300)}catch(x){}}else tm.textContent=left+"s"},1000)}
+  });
+  paint();
+});
+</script>
+</body>
+</html>
