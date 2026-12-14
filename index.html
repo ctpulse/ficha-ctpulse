@@ -94,10 +94,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <script>
 /* ===== Configuração =====
-   SHEET_CSV: link "Publicar na web > CSV" da planilha do João. Vazio = mostra o exemplo.
+   SHEET_CSV: link "Publicar na web > CSV" da planilha do João. Sem ?a=codigo no endereço = mostra o exemplo.
    Colunas da planilha: codigo, aluno, treino, foco, exercicio, series, reps, descanso, obs
    O aluno entra por  ...netlify.app/?a=CODIGO  */
-var SHEET_CSV = "";
+var SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRhn9SJOjZxcJVH_gRMlIxI2bNgROGZfLBV5Kpzk3pYcH3gQCf7VRv9AE21p9dejg/pub?output=csv";
 var CT_WHATSAPP = "5535998681074";
 
 var DEMO = {aluno:"Ana", linhas:[
@@ -119,7 +119,7 @@ function weekKey(){var d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMon
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
 function load(){
   var code=new URLSearchParams(location.search).get("a")||"";
-  if(!SHEET_CSV) return Promise.resolve({aluno:DEMO.aluno,code:"demo",demo:true,linhas:DEMO.linhas});
+  if(!SHEET_CSV||!code) return Promise.resolve({aluno:DEMO.aluno,code:"demo",demo:true,linhas:DEMO.linhas});
   return fetch(SHEET_CSV).then(function(r){return r.text()}).then(function(t){
     var rows=csv(t).slice(1).filter(function(r){return r[0]&&r[0].trim().toLowerCase()==code.toLowerCase()});
     if(!rows.length) return {aluno:"",code:code,demo:false,linhas:[]};
